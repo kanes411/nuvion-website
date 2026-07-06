@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nuvion — Semiconductor Refurbishing &amp; Sustainability | Kuching, Sarawak</title>
+<meta name="description" content="Nuvion refurbishes semiconductor consumables — metal &amp; plastic wafer rings, cassettes and carriers — to OEM spec, returned in Class 1000 cleanroom packing. 35–52% cost reduction. 9+ years, ISO 9001:2015 QMS. Based in Kuching, Sarawak." />
+<meta property="og:title" content="Nuvion — Semiconductor Refurbishing &amp; Sustainability" />
+<meta property="og:description" content="Cut consumable costs 35–52% on OEM-grade components. Class 1000 cleanroom packing, ISO 9001:2015 QMS, 9+ years of active programmes." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#F4F3EE" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#F4F3EE;          /* warm editorial off-white */
+    --paper-2:#ECEBE4;
+    --ink:#101816;            /* near-black with a green undertone */
+    --ink-soft:#3E4A46;
+    --muted:#7A8580;
+    --mint:#35D08A;
+    --mint-deep:#127A50;
+    --mint-ghost:rgba(53,208,138,.14);
+    --line:rgba(16,24,22,.14);
+    --line-soft:rgba(16,24,22,.08);
+    --dark:#0C1412;
+    --dark-2:#111C19;
+    --line-dark:rgba(255,255,255,.12);
+    --white-soft:rgba(255,255,255,.66);
+    --radius:18px;
+    --maxw:1280px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --display:"Space Grotesk",-apple-system,system-ui,sans-serif;
+    --body:"Inter",-apple-system,system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    font-family:var(--body);background:var(--paper);color:var(--ink);
+    line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:var(--display);font-weight:500;line-height:1.04;letter-spacing:-.03em}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  ::selection{background:var(--mint);color:var(--ink)}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+
+  /* lowercase editorial eyebrow — alethia style */
+  .eyebrow{
+    font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.06em;
+    text-transform:lowercase;color:var(--mint-deep);display:inline-flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint)}
+  .dark-band .eyebrow{color:var(--mint)}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;font-family:var(--body);font-weight:500;font-size:15px;
+    padding:16px 30px;border-radius:100px;border:1px solid var(--ink);cursor:pointer;
+    transition:transform .3s var(--ease),background .3s var(--ease),color .3s var(--ease),border-color .3s;
+    white-space:nowrap;line-height:1;background:var(--ink);color:var(--paper);
+  }
+  .btn:hover{background:var(--mint);border-color:var(--mint);color:var(--ink);transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+  .dark-band .btn{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+  .dark-band .btn:hover{background:var(--paper);border-color:var(--paper)}
+
+  /* ===== NAV — minimal, alethia style ===== */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;padding:22px 0;
+    transition:background .4s var(--ease),box-shadow .4s var(--ease),padding .4s var(--ease);
+  }
+  header.nav.scrolled{background:rgba(244,243,238,.88);backdrop-filter:saturate(140%) blur(14px);box-shadow:0 1px 0 var(--line-soft);padding:14px 0}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .logo{display:flex;align-items:center;gap:11px}
+  .logo-mark{width:32px;height:32px;flex:none}
+  .logo-word{font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-.01em;color:var(--ink)}
+  .logo-word b{color:var(--mint-deep);font-weight:600}
+  .nav-links{display:flex;align-items:center;gap:34px;list-style:none}
+  .nav-links a{font-family:var(--mono);font-size:13px;color:var(--ink-soft);text-transform:lowercase;letter-spacing:.03em;transition:color .25s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  .nav-cta .btn{padding:12px 24px;font-size:14px}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;flex-direction:column;gap:5px}
+  .nav-toggle span{width:24px;height:2px;background:var(--ink);border-radius:2px}
+
+  .mobile-menu{position:fixed;inset:0;z-index:99;background:var(--paper);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:44px;transform:translateX(100%);transition:transform .45s var(--ease)}
+  .mobile-menu.open{transform:none}
+  .mobile-menu a{font-family:var(--display);font-size:2rem;letter-spacing:-.02em;color:var(--ink);padding:14px 0;border-bottom:1px solid var(--line-soft)}
+  .mobile-menu a.btn{border:1px solid var(--ink);font-family:var(--body);font-size:15px;margin-top:26px;justify-content:center;background:var(--ink);color:var(--paper)}
+  .mm-close{position:absolute;top:26px;right:30px;background:none;border:none;color:var(--ink);font-size:2.2rem;cursor:pointer;line-height:1}
+
+  /* ===== HERO — full screen, centered, editorial ===== */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;position:relative;padding:150px 0 90px;overflow:hidden;
+  }
+  .hero-icon{width:64px;height:64px;margin:0 auto 34px}
+  .hero-icon svg{width:100%;height:100%}
+  .hero-icon .spin{transform-origin:center;animation:spin 30s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.hero-icon .spin{animation:none}}
+  h1.hero-title{
+    font-size:clamp(2.7rem,7.2vw,6rem);font-weight:500;letter-spacing:-.04em;line-height:.98;
+    max-width:1000px;margin:0 auto 34px;
+  }
+  h1.hero-title em{font-style:normal;color:var(--mint-deep)}
+  .hero-sub{
+    font-family:var(--display);font-weight:400;font-size:clamp(1.05rem,1.9vw,1.4rem);
+    color:var(--ink-soft);max-width:660px;margin:0 auto;line-height:1.45;letter-spacing:-.01em;
+  }
+  .hero-cta{margin-top:44px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .scroll-cue{
+    position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+    font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:lowercase;color:var(--muted);
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+  }
+  .scroll-cue::after{content:"";width:1px;height:42px;background:linear-gradient(var(--muted),transparent);animation:drip 2.2s var(--ease) infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  @media (prefers-reduced-motion:reduce){.scroll-cue::after{animation:none}}
+  /* floating data chips */
+  .chip{
+    position:absolute;font-family:var(--mono);font-size:12.5px;color:var(--ink);
+    background:rgba(255,255,255,.75);backdrop-filter:blur(8px);border:1px solid var(--line);
+    border-radius:100px;padding:10px 18px;display:flex;align-items:center;gap:9px;
+    box-shadow:0 14px 34px -18px rgba(16,24,22,.35);animation:float 7s ease-in-out infinite;
+  }
+  .chip .dot{width:7px;height:7px;border-radius:50%;background:var(--mint)}
+  .chip b{font-weight:500;color:var(--mint-deep)}
+  .chip.c1{top:27%;left:7%;animation-delay:0s}
+  .chip.c2{top:22%;right:8%;animation-delay:1.4s}
+  .chip.c3{bottom:21%;left:11%;animation-delay:2.8s}
+  .chip.c4{bottom:25%;right:9%;animation-delay:2s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+  @media (prefers-reduced-motion:reduce){.chip{animation:none}}
+
+  /* hero stat strip */
+  .stat-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat-strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-left:0;padding-right:0}
+  .sstat{padding:38px 30px;border-left:1px solid var(--line)}
+  .sstat:first-child{border-left:none}
+  .sstat .n{font-family:var(--display);font-size:clamp(1.9rem,3vw,2.7rem);font-weight:500;letter-spacing:-.03em;line-height:1}
+  .sstat .n em{font-style:normal;color:var(--mint-deep)}
+  .sstat .l{margin-top:10px;font-size:13.5px;color:var(--muted);line-height:1.45}
+
+  /* ===== SECTIONS — generous editorial spacing ===== */
+  section{padding:clamp(90px,11vw,150px) 0}
+  .sec-top{display:flex;flex-direction:column;gap:26px;margin-bottom:clamp(48px,6vw,84px)}
+  .sec-top h2{font-size:clamp(2.1rem,4.6vw,3.9rem);font-weight:500;letter-spacing:-.035em;max-width:900px}
+  .sec-top .lede{font-size:clamp(1.02rem,1.5vw,1.2rem);color:var(--ink-soft);max-width:640px;line-height:1.55}
+  .dark-band .sec-top .lede{color:var(--white-soft)}
+
+  /* big centered manifesto statement — alethia "our vision" style */
+  .statement{text-align:center}
+  .statement h2{font-size:clamp(2.2rem,5.4vw,4.6rem);max-width:1050px;margin:26px auto 0;letter-spacing:-.04em}
+  .statement h2 em{font-style:normal;color:var(--mint-deep)}
+  .statement .lede{margin:28px auto 0;max-width:680px;font-size:clamp(1rem,1.5vw,1.18rem);color:var(--ink-soft);line-height:1.6}
+
+  /* ===== NUMBERED ROWS (alethia signature) ===== */
+  .rows{border-top:1px solid var(--line)}
+  .row{
+    display:grid;grid-template-columns:110px 1fr 1.2fr;gap:30px;align-items:baseline;
+    padding:34px 0;border-bottom:1px solid var(--line);transition:background .3s var(--ease);
+  }
+  .row:hover{background:rgba(255,255,255,.5)}
+  .row .no{font-family:var(--mono);font-size:15px;color:var(--mint-deep)}
+  .row h3{font-size:clamp(1.25rem,2.2vw,1.8rem);font-weight:500;letter-spacing:-.02em}
+  .row p{font-size:15px;color:var(--ink-soft);line-height:1.55;max-width:560px}
+
+  /* ===== SERVICES — large editorial cards ===== */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .svc-card{
+    background:#fff;border:1px solid var(--line-soft);border-radius:var(--radius);
+    padding:38px 32px;display:flex;flex-direction:column;min-height:420px;
+    transition:transform .4s var(--ease),box-shadow .4s var(--ease);
+  }
+  .svc-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(16,24,22,.25)}
+  .svc-card .no{font-family:var(--mono);font-size:13px;color:var(--mint-deep)}
+  .svc-card h3{font-size:clamp(1.4rem,2vw,1.75rem);margin:56px 0 16px;letter-spacing:-.025em;line-height:1.06}
+  .svc-card ul{list-style:none;margin-top:auto;display:flex;flex-direction:column}
+  .svc-card li{font-size:14px;color:var(--ink-soft);padding:11px 0;border-top:1px solid var(--line-soft);line-height:1.45}
+  .svc-note{
+    margin-top:26px;border:1px dashed var(--line);border-radius:var(--radius);padding:22px 28px;
+    display:flex;gap:16px;align-items:baseline;font-size:14.5px;color:var(--ink-soft);flex-wrap:wrap;
+  }
+  .svc-note b{color:var(--ink);font-family:var(--display);font-weight:500}
+  .svc-note .tag{font-family:var(--mono);font-size:11.5px;text-transform:lowercase;color:var(--mint-deep);background:var(--mint-ghost);border-radius:100px;padding:5px 13px;flex:none}
+
+  /* ===== DARK BAND ===== */
+  .dark-band{background:var(--dark);color:var(--paper)}
+  .dark-band h2,.dark-band h3{color:var(--paper)}
+  .dark-band .rows{border-top:1px solid var(--line-dark)}
+  .dark-band .row{border-bottom:1px solid var(--line-dark)}
+  .dark-band .row:hover{background:rgba(255,255,255,.03)}
+  .dark-band .row .no{color:var(--mint)}
+  .dark-band .row p{color:var(--white-soft)}
+  .loop-line{
+    display:flex;align-items:center;gap:18px;margin-top:54px;justify-content:center;text-align:center;
+    font-family:var(--mono);font-size:13px;color:var(--white-soft);flex-wrap:wrap;
+  }
+  .loop-line b{color:var(--mint);font-weight:500}
+
+  /* ===== SAVINGS ===== */
+  .save-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(30px,4vw,64px);align-items:start}
+  .calc{background:var(--dark);border-radius:var(--radius);padding:10px;color:var(--paper)}
+  .calc-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px}
+  .calc-tab{font-family:var(--mono);font-size:12px;text-transform:lowercase;letter-spacing:.03em;color:var(--white-soft);background:transparent;border:1px solid var(--line-dark);border-radius:100px;padding:12px 8px;cursor:pointer;transition:.3s var(--ease)}
+  .calc-tab.active{background:var(--mint);color:var(--ink);border-color:var(--mint);font-weight:500}
+  .calc-body{padding:18px 28px 32px}
+  .calc-pct-l{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:lowercase;color:var(--white-soft)}
+  .calc-pct{font-family:var(--display);font-weight:500;letter-spacing:-.04em;font-size:clamp(4rem,6vw,5.6rem);line-height:1;color:var(--mint);margin-top:6px}
+  .calc-pct span{font-size:.42em}
+  .calc-flow{display:flex;align-items:center;gap:16px;margin:24px 0;flex-wrap:wrap}
+  .calc-flow .from{font-family:var(--display);font-size:1.35rem;color:rgba(255,255,255,.4);text-decoration:line-through}
+  .calc-flow .to{font-family:var(--display);font-size:1.8rem;color:var(--paper);font-weight:500}
+  .calc-flow .arrow{color:var(--mint)}
+  .calc-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-dark);border:1px solid var(--line-dark);border-radius:14px;overflow:hidden}
+  .calc-meta div{background:var(--dark);padding:14px 16px}
+  .calc-meta .k{font-family:var(--mono);font-size:10.5px;text-transform:lowercase;letter-spacing:.04em;color:rgba(255,255,255,.45)}
+  .calc-meta .v{font-size:15px;color:var(--paper);margin-top:4px}
+  .calc-fine{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.45);margin-top:16px;line-height:1.55}
+
+  .tbl-label{font-family:var(--mono);font-size:12.5px;text-transform:lowercase;letter-spacing:.04em;color:var(--muted);margin-bottom:16px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+  table.tbl th{text-align:left;font-family:var(--mono);font-size:11px;text-transform:lowercase;letter-spacing:.04em;color:var(--muted);font-weight:500;padding:0 12px 14px;border-bottom:1px solid var(--line)}
+  table.tbl th:not(:first-child),table.tbl td:not(:first-child){text-align:right}
+  table.tbl td{padding:15px 12px;border-bottom:1px solid var(--line-soft);color:var(--ink-soft)}
+  table.tbl tr td:first-child{color:var(--ink);font-weight:500}
+  table.tbl .hl{color:var(--mint-deep);font-weight:600;font-family:var(--mono)}
+  .tbl-fine{margin-top:18px;font-family:var(--mono);font-size:11.5px;color:var(--muted);line-height:1.55}
+
+  /* ===== GIANT STATS (track record) ===== */
+  .giant-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+  .gstat{padding:clamp(34px,4vw,58px) 28px;border-left:1px solid var(--line)}
+  .gstat:first-child{border-left:none}
+  .gstat .n{font-family:var(--display);font-size:clamp(2.8rem,6vw,5.2rem);font-weight:500;letter-spacing:-.04em;line-height:.95}
+  .gstat .n em{font-style:normal;color:var(--mint-deep)}
+  .gstat .l{margin-top:16px;font-size:14px;color:var(--muted);line-height:1.5;max-width:220px}
+
+  /* ===== PRINCIPLES (circular economy) ===== */
+  .prin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .prin{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 28px;min-height:280px;display:flex;flex-direction:column;transition:background .35s var(--ease)}
+  .prin:hover{background:rgba(255,255,255,.6)}
+  .prin .ic{width:44px;height:44px;border-radius:50%;background:var(--mint-ghost);display:grid;place-items:center}
+  .prin .ic svg{width:20px;height:20px;color:var(--mint-deep)}
+  .prin h4{font-size:1.15rem;margin-top:auto;padding-top:40px;letter-spacing:-.015em}
+  .prin p{font-size:13.5px;color:var(--ink-soft);line-height:1.5;margin-top:9px}
+
+  /* ===== CARBON IMPACT — dark ===== */
+  .impact-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-dark);margin-bottom:64px}
+  .istat{padding:clamp(30px,3.5vw,50px) 28px;border-left:1px solid var(--line-dark)}
+  .istat:first-child{border-left:none}
+  .istat .n{font-family:var(--display);font-size:clamp(1.9rem,3.4vw,3rem);font-weight:500;letter-spacing:-.03em;color:var(--paper);line-height:1}
+  .istat .n em{font-style:normal;color:var(--mint)}
+  .istat .l{margin-top:13px;font-size:13px;color:var(--white-soft);line-height:1.5}
+  .fine-dark{margin-top:34px;font-family:var(--mono);font-size:11.5px;color:rgba(255,255,255,.45);line-height:1.55}
+
+  /* ===== CARBON MODEL ===== */
+  .model-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,4vw,64px);align-items:start}
+  .scenario{background:#fff;border:1px solid var(--line-soft);border-radius:var(--radius);padding:34px 34px 26px;box-shadow:0 30px 60px -40px rgba(16,24,22,.3)}
+  .scenario .tag{font-family:var(--mono);font-size:11.5px;text-transform:lowercase;color:var(--mint-deep);background:var(--mint-ghost);border-radius:100px;padding:6px 14px;display:inline-block}
+  .scenario .sub{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin:18px 0 6px}
+  .scenario .big{font-family:var(--display);font-size:clamp(2.4rem,4vw,3.4rem);font-weight:500;letter-spacing:-.035em;color:var(--mint-deep);line-height:1}
+  .scenario dl{margin-top:20px}
+  .scenario dl div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--line-soft)}
+  .scenario dt{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .scenario dd{font-family:var(--display);font-size:1.05rem;font-weight:500;color:var(--ink)}
+  .note-strip{
+    border:1px dashed var(--line);border-radius:var(--radius);padding:22px 28px;margin-bottom:44px;
+    display:flex;gap:16px;align-items:baseline;font-size:14px;color:var(--ink-soft);flex-wrap:wrap;
+  }
+  .note-strip .tag{font-family:var(--mono);font-size:11.5px;text-transform:lowercase;color:var(--mint-deep);background:var(--mint-ghost);border-radius:100px;padding:5px 13px;flex:none}
+
+  /* ===== SLA — dark ===== */
+  .sla-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line-dark);border-left:1px solid var(--line-dark)}
+  .sla{border-right:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);padding:38px 34px}
+  .sla h3{font-size:1.3rem;letter-spacing:-.02em;display:flex;align-items:center;gap:14px}
+  .sla h3 .no{font-family:var(--mono);font-size:13px;color:var(--mint);font-weight:400}
+  .sla ul{list-style:none;margin-top:22px;display:flex;flex-direction:column}
+  .sla li{font-size:14px;color:var(--white-soft);padding:11px 0;border-top:1px solid var(--line-dark);line-height:1.5;display:flex;gap:12px}
+  .sla li::before{content:"—";color:var(--mint);flex:none}
+
+  /* ===== COMPARISON ===== */
+  .cmp{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+  .cmp-row{display:grid;grid-template-columns:1.05fr 1fr 1fr}
+  .cmp-row>div{padding:18px 24px;border-bottom:1px solid var(--line-soft);font-size:14.5px;display:flex;align-items:center}
+  .cmp-head>div{background:var(--paper-2);font-family:var(--mono);font-size:11.5px;text-transform:lowercase;letter-spacing:.04em;color:var(--ink-soft);border-bottom:1px solid var(--line)}
+  .cmp-head .nv{color:var(--mint-deep);background:var(--mint-ghost)}
+  .cmp-row .lab{font-family:var(--display);font-weight:500;color:var(--ink);letter-spacing:-.01em}
+  .cmp-row .inh{color:var(--muted)}
+  .cmp-row .nv{color:var(--ink);background:rgba(53,208,138,.06);gap:11px}
+  .cmp-row .nv::before{content:"✓";color:var(--mint-deep);font-weight:600;flex:none}
+  .cmp-row:last-child>div{border-bottom:none}
+
+  /* ===== FINAL CTA — huge, alethia style ===== */
+  .final{text-align:center;padding:clamp(110px,14vw,190px) 0 clamp(70px,8vw,110px)}
+  .final h2{font-size:clamp(2.6rem,6.6vw,5.6rem);letter-spacing:-.045em;max-width:1000px;margin:26px auto 0}
+  .final h2 em{font-style:normal;color:var(--mint-deep)}
+  .final .lede{margin:30px auto 0;max-width:520px;font-size:1.1rem;color:var(--ink-soft)}
+  .final .btn{margin-top:44px}
+
+  /* ===== CONTACT ===== */
+  .contact{padding-top:0}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,80px);align-items:start}
+  .steps-mini{list-style:none;margin-top:38px;border-top:1px solid var(--line)}
+  .steps-mini li{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .steps-mini .n{font-family:var(--mono);font-size:13px;color:var(--mint-deep);flex:none;padding-top:2px}
+  .steps-mini b{font-family:var(--display);font-weight:500;font-size:16.5px;letter-spacing:-.01em}
+  .steps-mini span{display:block;font-size:14px;color:var(--ink-soft);margin-top:4px;line-height:1.5}
+  .direct{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .direct a{font-family:var(--mono);font-size:13px;color:var(--ink-soft);border:1px solid var(--line);border-radius:100px;padding:12px 20px;transition:.3s var(--ease)}
+  .direct a:hover{border-color:var(--ink);color:var(--ink)}
+  .contact-card{background:#fff;border:1px solid var(--line-soft);border-radius:var(--radius);padding:38px;box-shadow:0 40px 80px -50px rgba(16,24,22,.35)}
+  .contact-card h3{font-size:1.5rem;letter-spacing:-.02em;margin-bottom:8px}
+  .contact-card .cc-sub{font-size:14.5px;color:var(--ink-soft);margin-bottom:28px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-family:var(--mono);font-size:11.5px;text-transform:lowercase;letter-spacing:.04em;color:var(--muted);margin-bottom:8px}
+  .field input,.field select,.field textarea{
+    width:100%;font-family:var(--body);font-size:15px;color:var(--ink);background:var(--paper);
+    border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:.25s var(--ease);
+  }
+  .field textarea{resize:vertical;min-height:100px}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--mint-deep);background:#fff;box-shadow:0 0 0 4px var(--mint-ghost)}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .contact-card .btn{width:100%;justify-content:center;margin-top:8px}
+  .form-note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
+  .form-status{font-size:14px;margin-top:14px;padding:13px 16px;border-radius:12px;display:none}
+  .form-status.ok{display:block;background:var(--mint-ghost);color:var(--mint-deep)}
+  .form-status.err{display:block;background:#fdecec;color:#b03a2e}
+
+  /* ===== FOOTER — lowercase columns, alethia style ===== */
+  footer.foot{border-top:1px solid var(--line);padding:64px 0 40px}
+  .foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:54px}
+  .foot-brand p{font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:18px;max-width:300px}
+  .locations{font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;gap:22px;margin-top:22px;text-transform:lowercase}
+  .foot-col h5{font-family:var(--mono);font-size:12px;text-transform:lowercase;letter-spacing:.05em;color:var(--muted);margin-bottom:18px;font-weight:500}
+  .foot-col a,.foot-col p{display:block;font-size:14.5px;color:var(--ink-soft);margin-bottom:12px;transition:color .25s}
+  .foot-col a:hover{color:var(--mint-deep)}
+  .foot-bottom{
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+    border-top:1px solid var(--line-soft);padding-top:28px;
+    font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:lowercase;
+  }
+  .foot-bottom a{transition:color .25s}
+  .foot-bottom a:hover{color:var(--ink)}
+
+  /* ===== REVEAL ===== */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:1020px){
+    .svc-grid{grid-template-columns:1fr}
+    .svc-card{min-height:0}
+    .svc-card h3{margin-top:30px}
+    .save-grid,.model-grid,.contact-grid{grid-template-columns:1fr}
+    .prin-grid{grid-template-columns:repeat(2,1fr)}
+    .sla-grid{grid-template-columns:1fr}
+    .stat-strip .wrap,.giant-stats,.impact-stats{grid-template-columns:repeat(2,1fr)}
+    .sstat,.gstat{border-top:1px solid var(--line)}
+    .istat{border-top:1px solid var(--line-dark)}
+    .stat-strip .wrap>.sstat:nth-child(-n+2),.giant-stats>.gstat:nth-child(-n+2),.impact-stats>.istat:nth-child(-n+2){border-top:none}
+    .sstat:nth-child(3),.gstat:nth-child(3),.istat:nth-child(3){border-left:none}
+    .row{grid-template-columns:70px 1fr;gap:14px}
+    .row p{grid-column:2}
+    .foot-top{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    .nav-links{display:none}
+    .nav-toggle{display:flex}
+    .chip{display:none}
+    .stat-strip .wrap,.giant-stats,.impact-stats,.prin-grid{grid-template-columns:1fr}
+    .sstat,.gstat,.istat,.prin{border-left:none}
+    .prin{min-height:0}
+    .prin h4{padding-top:24px}
+    .cmp-head{display:none}
+    .cmp-row{grid-template-columns:1fr}
+    .cmp-row .lab{background:var(--paper-2)}
+    .cmp-row .inh::before{content:"in-house — ";font-family:var(--mono);font-size:11px;margin-right:6px}
+    .cmp-row .nv::before{content:"✓ nuvion — "}
+    .field-row{grid-template-columns:1fr}
+    .foot-top{grid-template-columns:1fr}
+    .hero-cta .btn{width:100%;justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo" aria-label="Nuvion home">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" stroke="#127A50" stroke-width="1.5" opacity=".35"/>
+        <circle cx="20" cy="20" r="12.5" stroke="#127A50" stroke-width="1.5"/>
+        <path d="M20 7.5 A12.5 12.5 0 0 1 32.5 20" stroke="#35D08A" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="20" cy="20" r="3.5" fill="#127A50"/>
+      </svg>
+      <span class="logo-word">Nu<b>vion</b></span>
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#services">services</a></li>
+        <li><a href="#process">process</a></li>
+        <li><a href="#savings">savings</a></li>
+        <li><a href="#sustainability">sustainability</a></li>
+        <li><a href="#track-record">track record</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn">Let's talk</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mm-close" id="mmClose" aria-label="Close menu">&times;</button>
+  <a href="#services">services</a>
+  <a href="#process">process</a>
+  <a href="#savings">savings</a>
+  <a href="#sustainability">sustainability</a>
+  <a href="#track-record">track record</a>
+  <a href="#contact" class="btn">Let's talk</a>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" style="padding-top:170px">
+  <div class="chip c1"><span class="dot"></span>cost <b>−35–52%</b></div>
+  <div class="chip c2"><span class="dot"></span>packing <b>class 1000</b></div>
+  <div class="chip c3"><span class="dot"></span>lot NV-2481 <b>verified</b></div>
+  <div class="chip c4"><span class="dot"></span>CO₂e <b>−60–75% / unit</b></div>
+
+  <div class="wrap">
+    <div class="hero-icon" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <g class="spin">
+          <circle cx="32" cy="32" r="29" stroke="#127A50" stroke-width="1" opacity=".3" stroke-dasharray="2 7"/>
+        </g>
+        <circle cx="32" cy="32" r="20" stroke="#127A50" stroke-width="1.5"/>
+        <path d="M32 12 A20 20 0 0 1 52 32" stroke="#35D08A" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="32" cy="32" r="5" fill="#127A50"/>
+      </svg>
+    </div>
+    <h1 class="hero-title">Where used consumables become <em>OEM-grade</em> again</h1>
+    <p class="hero-sub">Cut component costs 35–52%. Nuvion cleans and re-qualifies wafer rings, cassettes and carriers to OEM spec — returned in Class 1000 cleanroom packing, from Kuching, Sarawak.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn">Let's talk</a>
+      <a href="#process" class="btn ghost">See the process</a>
+    </div>
+  </div>
+  <div class="scroll-cue">scroll to discover</div>
+</section>
+
+<!-- hero stat strip -->
+<div class="stat-strip">
+  <div class="wrap">
+    <div class="sstat"><div class="n">35–52<em>%</em></div><div class="l">Cost reduction on OEM-grade components¹</div></div>
+    <div class="sstat"><div class="n">9<em>+</em> yrs</div><div class="l">Active programme history with global manufacturers</div></div>
+    <div class="sstat"><div class="n">Class 1000</div><div class="l">Cleanroom packing on every return (ISO Class 6)</div></div>
+    <div class="sstat"><div class="n">ISO 9001</div><div class="l">:2015 quality management system</div></div>
+  </div>
+</div>
+
+<!-- ============ ABOUT (Slide 5) — statement + numbered commitments ============ -->
+<section id="about">
+  <div class="wrap">
+    <div class="statement reveal">
+      <span class="eyebrow">about nuvion</span>
+      <h2>Purpose-built for <em>semiconductor-grade</em> refurbishing.</h2>
+      <p class="lede">Nuvion exists to do one thing well: return your consumables to OEM specification. Every programme runs under an ISO 9001:2015 quality management system, with full traceability from collection to return — and every component packed in Class 1000 (ISO Class 6) before it comes back. The planned Kuching facility targets Class 100 (ISO Class 5), supporting FOUP-capable cleaning.</p>
+    </div>
+    <div class="rows reveal" style="margin-top:clamp(48px,6vw,84px)">
+      <div class="row"><span class="no">01.</span><h3>ISO 9001:2015 QMS</h3><p>Nuvion's operating quality framework; certification in application.</p></div>
+      <div class="row"><span class="no">02.</span><h3>Class 1000 cleanroom packing</h3><p>ISO Class 6 conditions on every outgoing batch — the standard OEM component suppliers use.</p></div>
+      <div class="row"><span class="no">03.</span><h3>Particle-count verification</h3><p>Measured against your agreed specification, post-clean, before packing.</p></div>
+      <div class="row"><span class="no">04.</span><h3>Full component traceability</h3><p>Unique lot ID and cycle count from collection through to return.</p></div>
+      <div class="row"><span class="no">05.</span><h3>Contractual SLA</h3><p>Defined turnaround and remedy terms, written into a standard Master Service Agreement.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES (Slide 7) ============ -->
+<section id="services" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <span class="eyebrow">our services</span>
+      <h2>Three core services. All returned in Class 1000 packing.</h2>
+      <p class="lede">Precision cleaning and re-qualification for the carriers your fab runs through every day.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card reveal">
+        <span class="no">01.</span>
+        <h3>Metal wafer ring refurbishing</h3>
+        <ul>
+          <li>6", 8" &amp; 12" stainless steel dicing frames</li>
+          <li>Dicing-tape residue &amp; particulate removal</li>
+          <li>Flatness verification &amp; burr inspection</li>
+          <li>Dimensional tolerance check to OEM spec</li>
+        </ul>
+      </div>
+      <div class="svc-card reveal">
+        <span class="no">02.</span>
+        <h3>Plastic wafer ring refurbishing</h3>
+        <ul>
+          <li>Blue-tape ring carriers &amp; dicing-frame plastics</li>
+          <li>Precision solvent &amp; ultrasonic cleaning</li>
+          <li>Stress-crack inspection &amp; dimensional check</li>
+          <li>Multiple wafer sizes &amp; tape formats</li>
+        </ul>
+      </div>
+      <div class="svc-card reveal">
+        <span class="no">03.</span>
+        <h3>Cassette, octagon &amp; carrier cleaning</h3>
+        <ul>
+          <li>Open cassettes (200mm), octagon boxes, shippers</li>
+          <li>Ultrasonic &amp; chemical cleaning to particle spec</li>
+          <li>Particle count verified post-cleaning</li>
+          <li>Dimensional &amp; visual inspection at intake</li>
+        </ul>
+      </div>
+    </div>
+    <div class="svc-note reveal">
+      <span class="tag">phase 2</span>
+      <div><b>Planned Kuching facility.</b> Class 100 (ISO Class 5) cleanroom, FOUP-capable cleaning and a higher particle standard — commencing once the Kuching site is established.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BFR PROCESS (Slide 8) — dark numbered rows ============ -->
+<section class="dark-band" id="process">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <span class="eyebrow">the bfr process</span>
+      <h2>An eight-step loop. Out used, back cleanroom-clean.</h2>
+      <p class="lede">Batch/Flow Refurbishing — every component tracked by lot ID and cycle count, packed in Class 1000 on return.</p>
+    </div>
+    <div class="rows reveal">
+      <div class="row"><span class="no">01.</span><h3>Collection &amp; logistics</h3><p>Scheduled pickup in sealed, contamination-controlled containers. Lot manifest signed at collection.</p></div>
+      <div class="row"><span class="no">02.</span><h3>Incoming inspection</h3><p>Condition assessment; sorting by type &amp; grade; rejection flagged with recorded reason.</p></div>
+      <div class="row"><span class="no">03.</span><h3>Pre-clean decontamination</h3><p>Gross contamination removed with material-compatible chemistry. Process log per batch.</p></div>
+      <div class="row"><span class="no">04.</span><h3>Precision cleaning</h3><p>Ultrasonic and chemical baths, particle removal to spec. Time, temperature and concentration logged.</p></div>
+      <div class="row"><span class="no">05.</span><h3>Post-clean inspection</h3><p>Particle count, flatness, diameter &amp; surface check. Pass/fail gate — no exceptions.</p></div>
+      <div class="row"><span class="no">06.</span><h3>Class 1000 packing</h3><p>Packed in ISO Class 6. Unique lot ID, cycle count and inspection data assigned.</p></div>
+      <div class="row"><span class="no">07.</span><h3>Outbound delivery</h3><p>Returned cleanroom-packed with a Certificate of Refurbishment &amp; delivery report.</p></div>
+      <div class="row"><span class="no">08.</span><h3>Cycle record &amp; QA</h3><p>Database updated, retirement threshold checked; client QA reviews the batch.</p></div>
+    </div>
+    <p class="loop-line reveal">We pack in the <b>same controlled environment OEM suppliers use</b> — components arrive meeting the cleanliness standard your line expects.</p>
+  </div>
+</section>
+
+<!-- ============ SAVINGS (Slide 9) ============ -->
+<section id="savings">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <span class="eyebrow">cost savings</span>
+      <h2>The economics, three ways.</h2>
+      <p class="lede">Refurbishment is fixed at roughly 22% of OEM-new. The savings scale with your volume, component value and rejection rate. Pick a scenario to see the model.</p>
+    </div>
+    <div class="save-grid">
+      <div class="calc reveal">
+        <div class="calc-tabs">
+          <button class="calc-tab active" data-s="0">conservative</button>
+          <button class="calc-tab" data-s="1">realistic</button>
+          <button class="calc-tab" data-s="2">optimistic</button>
+        </div>
+        <div class="calc-body">
+          <div class="calc-pct-l">annual cost reduction</div>
+          <div class="calc-pct" id="calcPct">35<span>%</span></div>
+          <div class="calc-flow">
+            <span class="from" id="calcFrom">$20,000</span>
+            <span class="arrow"><svg width="26" height="16" viewBox="0 0 26 16" fill="none"><path d="M2 8h20M17 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="to" id="calcTo">~$7,000</span>
+          </div>
+          <div class="calc-meta">
+            <div><div class="k">volume / yr</div><div class="v" id="calcVol">400 units</div></div>
+            <div><div class="k">oem price / unit</div><div class="v" id="calcOem">$50</div></div>
+            <div><div class="k">refurb ratio</div><div class="v" id="calcRat">55%</div></div>
+            <div><div class="k">rejection rate</div><div class="v" id="calcRej">18%</div></div>
+          </div>
+          <p class="calc-fine">model: adoption × (1 − rejection) × (1 − refurb/OEM). applies to OEM-certified parts only. exact figures come from a private savings review on your own component mix.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="tbl-label">per-component saving vs OEM-grade new</p>
+        <table class="tbl">
+          <thead><tr><th>component</th><th>commodity</th><th>oem / branded</th><th>refurb ≈22%</th><th>saving</th></tr></thead>
+          <tbody>
+            <tr><td>Metal ring 8" (200mm)</td><td>$3–25</td><td>$25–60</td><td>~$6–13</td><td class="hl">~78%</td></tr>
+            <tr><td>Metal ring 12" (300mm)</td><td>$10–35</td><td>$40–100</td><td>~$9–22</td><td class="hl">~78%</td></tr>
+            <tr><td>Plastic wafer ring</td><td>$0.50–5</td><td>$5–15</td><td>~$1–3</td><td class="hl">~78%</td></tr>
+            <tr><td>Open cassette (200mm)</td><td>$10–50</td><td>$80–200</td><td>~$18–44</td><td class="hl">~78%</td></tr>
+            <tr><td>Octagon box</td><td>$5–40</td><td>$44–131</td><td>~$10–29</td><td class="hl">~78%</td></tr>
+          </tbody>
+        </table>
+        <p class="tbl-fine">¹ refurbishment economics work against OEM-certified parts ($25–200). commodity imports at RM30–40 (~$7–10/ring) sit near the refurb cost threshold — a different conversation. figures illustrative; confirmed in a private review.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRACK RECORD — STATS ONLY (Slide 6) ============ -->
+<section id="track-record" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <span class="eyebrow">track record</span>
+      <h2>Nine-plus years of active programmes.</h2>
+      <p class="lede">Serving global semiconductor manufacturers across three component types — Class 1000 packing throughout.</p>
+    </div>
+    <div class="giant-stats reveal">
+      <div class="gstat"><div class="n">9<em>+</em></div><div class="l">Years active programme history</div></div>
+      <div class="gstat"><div class="n">2</div><div class="l">Global semiconductor manufacturers served</div></div>
+      <div class="gstat"><div class="n">3</div><div class="l">Component types in active programmes</div></div>
+      <div class="gstat"><div class="n"><em>C</em>1000</div><div class="l">Cleanroom packing standard throughout</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CIRCULAR ECONOMY (Slide 14 — principles) ============ -->
+<section id="sustainability" style="padding-top:0">
+  <div class="wrap">
+    <div class="statement reveal" style="margin-bottom:clamp(48px,6vw,84px)">
+      <span class="eyebrow">circular economy</span>
+      <h2>Closing the loop in <em>semiconductor manufacturing.</em></h2>
+      <p class="lede">Refurbishing keeps precision components in service across multiple cycles — conserving material, cutting waste, and building a resilient local supply.</p>
+    </div>
+    <div class="prin-grid reveal">
+      <div class="prin">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <h4>Resource conservation</h4><p>Preserves stainless steel, aluminium alloys &amp; engineering polymers from energy-intensive extraction.</p>
+      </div>
+      <div class="prin">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 7h14M9 7V5h6v2M7 7l1 12h8l1-12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h4>Waste reduction</h4><p>Diverts components from industrial waste streams, cutting landfill and hazardous disposal.</p>
+      </div>
+      <div class="prin">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 018-8 8 8 0 016 3M20 5v4h-4M20 12a8 8 0 01-8 8 8 8 0 01-6-3M4 19v-4h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h4>Extended product life</h4><p>Certifies components for 3–6 refurbishment cycles, maximising useful life.</p>
+      </div>
+      <div class="prin">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+        <h4>Supply-chain resilience</h4><p>Creates a localised supply of certified components, reducing overseas dependency.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUSTAINABILITY IMPACT (Slide 12) — dark ============ -->
+<section class="dark-band" id="carbon-impact">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <span class="eyebrow">sustainability impact</span>
+      <h2>Measurable CO₂e reduction, auditable for ESG reporting.</h2>
+      <p class="lede">Refurbishment extends component life across multiple cycles, cutting annualised carbon intensity per use — with batch-level records your ESG team can actually report.</p>
+    </div>
+    <div class="impact-stats reveal">
+      <div class="istat"><div class="n">1.5–5<em> kg</em></div><div class="l">CO₂e per new metal ring (material + manufacture, est.)</div></div>
+      <div class="istat"><div class="n">0.5–1.5<em> kg</em></div><div class="l">CO₂e per refurb cycle (energy + chemicals)</div></div>
+      <div class="istat"><div class="n">~60–75<em>%</em></div><div class="l">Est. CO₂e reduction per refurbished component²</div></div>
+      <div class="istat"><div class="n">Scope 3</div><div class="l">Supply-chain emissions reduced and recorded</div></div>
+    </div>
+    <div class="rows reveal">
+      <div class="row"><span class="no">01.</span><h3>Embodied carbon spread</h3><p>A component's largest carbon cost is manufacture. Refurbishing extends life across 3–6 cycles, spreading that cost and cutting annualised CO₂e intensity per use.</p></div>
+      <div class="row"><span class="no">02.</span><h3>Energy avoidance</h3><p>Refurbishment uses a fraction of new-manufacture energy — cleaning chemistry, controlled water and transport, not raw-material extraction.</p></div>
+      <div class="row"><span class="no">03.</span><h3>Auditable Scope 3</h3><p>Batch-level CO₂e documentation lets your ESG team report verifiable Scope 3 reductions under CDP, GRI or SBTi frameworks.</p></div>
+      <div class="row"><span class="no">04.</span><h3>ESG reporting support</h3><p>Our chain-of-custody records are built to be usable in actual ESG reporting — not just internal tracking.</p></div>
+    </div>
+    <p class="fine-dark reveal">² pre-LCA estimate. a formal Lifecycle Assessment (ISO 14040/44) is required for formal ESG disclosure.</p>
+  </div>
+</section>
+
+<!-- ============ CARBON REDUCTION MODEL (Slide 13) ============ -->
+<section id="carbon-model">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <span class="eyebrow">carbon reduction model</span>
+      <h2>Quantified CO₂e savings — conservative, pre-LCA estimates.</h2>
+      <p class="lede">Auditability over volume. The per-fab tonnage is modest and we won't overstate it; the value is a small but fully verifiable Scope 3 reduction, backed by full chain-of-custody batch records.</p>
+    </div>
+    <div class="note-strip reveal">
+      <span class="tag">important</span>
+      <div>All figures are pre-LCA estimates based on published stainless-steel lifecycle data and cleaning-energy benchmarks. A formal ISO 14040/44 LCA is required before use in formal ESG disclosures, investor reports or regulatory submissions.</div>
+    </div>
+    <div class="model-grid">
+      <div class="scenario reveal">
+        <span class="tag">corrected annual scenario</span>
+        <p class="sub">500 metal rings · 70% refurb · mid estimate</p>
+        <div class="big">~700 kg CO₂e</div>
+        <dl>
+          <div><dt>units refurbished</dt><dd>350 units</dd></div>
+          <div><dt>co₂e saved / unit</dt><dd>~2 kg</dd></div>
+          <div><dt>5-year saving</dt><dd>~3,500 kg</dd></div>
+          <div><dt>context</dt><dd>≈ 0.75 cars/yr</dd></div>
+        </dl>
+      </div>
+      <div class="reveal">
+        <p class="tbl-label">per-component co₂e reduction</p>
+        <table class="tbl">
+          <thead><tr><th>component type</th><th>new (kg)</th><th>refurb (kg)</th><th>saving/unit</th><th>reduction</th></tr></thead>
+          <tbody>
+            <tr><td>Metal wafer ring (8")</td><td>1.5–3.0</td><td>0.5–1.0</td><td>1.0–2.0 kg</td><td class="hl">55–70%</td></tr>
+            <tr><td>Metal wafer ring (12")</td><td>2.5–5.0</td><td>0.7–1.5</td><td>1.8–3.5 kg</td><td class="hl">60–75%</td></tr>
+            <tr><td>Plastic wafer ring</td><td>0.8–2.0</td><td>0.4–0.9</td><td>0.4–1.1 kg</td><td class="hl">40–60%</td></tr>
+            <tr><td>Open cassette (200mm)</td><td>1.0–2.5</td><td>0.5–1.0</td><td>0.5–1.5 kg</td><td class="hl">45–65%</td></tr>
+            <tr><td>Octagon box</td><td>1.5–4.0</td><td>0.6–1.2</td><td>0.9–2.8 kg</td><td class="hl">50–70%</td></tr>
+          </tbody>
+        </table>
+        <p class="tbl-fine">actual savings with clean, auditable data beat large estimates with weak methodology. confirmed against your components under a formal LCA.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICE GUARANTEE (Slide 17) — dark ============ -->
+<section class="dark-band" id="sla">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <span class="eyebrow">service guarantee</span>
+      <h2>Commitments in writing — before you sign anything.</h2>
+      <p class="lede">Every term below sits in our standard Master Service Agreement, available on request.</p>
+    </div>
+    <div class="sla-grid reveal">
+      <div class="sla">
+        <h3><span class="no">01.</span>Turnaround SLA</h3>
+        <ul>
+          <li>Standard: 5–7 working days, collection to delivery</li>
+          <li>Express: 2–3 working days (surcharge applies)</li>
+          <li>Missed SLA: 10% credit on the affected batch</li>
+          <li>Real-time batch status via account manager</li>
+        </ul>
+      </div>
+      <div class="sla">
+        <h3><span class="no">02.</span>Quality &amp; rejection</h3>
+        <ul>
+          <li>Target rejection &lt;12% on well-maintained stock</li>
+          <li>All rejects recorded with a specific reason</li>
+          <li>Rejected components returned at no charge</li>
+          <li>Failed particle count: re-clean once free, else credit</li>
+        </ul>
+      </div>
+      <div class="sla">
+        <h3><span class="no">03.</span>Traceability &amp; packing</h3>
+        <ul>
+          <li>Unique lot ID &amp; cycle count at intake</li>
+          <li>All outgoing batches packed Class 1000</li>
+          <li>Certificate of Refurbishment per batch</li>
+          <li>Full batch records within 24 hours on incident</li>
+        </ul>
+      </div>
+      <div class="sla">
+        <h3><span class="no">04.</span>Liability &amp; continuity</h3>
+        <ul>
+          <li>Process liability for our contamination, to replacement value</li>
+          <li>Yield-loss claims via joint root-cause investigation</li>
+          <li>Emergency component supply via partners within 5 days</li>
+          <li>Full terms in the standard MSA, on request</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IN-HOUSE VS NUVION (Slide 15) ============ -->
+<section id="compare">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <span class="eyebrow">in-house vs. nuvion</span>
+      <h2>The outsourced case, line by line.</h2>
+      <p class="lede">Where an in-house clean ties up floor space, capital and accountability, an outsourced programme removes all three.</p>
+    </div>
+    <div class="cmp reveal">
+      <div class="cmp-row cmp-head"><div>challenge area</div><div>in-house cleaning</div><div class="nv">nuvion outsourced</div></div>
+      <div class="cmp-row"><div class="lab">Cleanroom space</div><div class="inh">Consumes valuable fab floor space</div><div class="nv">Zero impact — all operations off-site</div></div>
+      <div class="cmp-row"><div class="lab">Capital investment</div><div class="inh">Equipment, chemicals &amp; infrastructure spend</div><div class="nv">No capex — Nuvion provides everything</div></div>
+      <div class="cmp-row"><div class="lab">Quality consistency</div><div class="inh">Risk without dedicated process control</div><div class="nv">ISO 9001:2015 QMS, clear pass/fail gates</div></div>
+      <div class="cmp-row"><div class="lab">Cleanroom packing</div><div class="inh">Requires packing infrastructure &amp; training</div><div class="nv">Class 1000 on every return, included</div></div>
+      <div class="cmp-row"><div class="lab">Import freight</div><div class="inh">Air courier: RM 15–30/kg to Kuching</div><div class="nv">Kuching-based — zero air freight or customs buffer</div></div>
+      <div class="cmp-row"><div class="lab">Accountability</div><div class="inh">Divided between production &amp; cleaning</div><div class="nv">Solely contractually responsible post-service</div></div>
+      <div class="cmp-row"><div class="lab">ESG documentation</div><div class="inh">Typically minimal, ad-hoc records</div><div class="nv">Batch-level CO₂e records, ESG-ready</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final">
+  <div class="wrap reveal">
+    <span class="eyebrow" style="justify-content:center">next steps</span>
+    <h2>Turn used consumables into <em>verified savings.</em></h2>
+    <p class="lede">Every programme starts with a free 50-unit pilot on your own components — no lock-in beyond the pilot.</p>
+    <a href="#contact" class="btn">Let's talk</a>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">how it starts</span>
+        <h2 style="font-size:clamp(1.9rem,3.4vw,2.7rem);margin-top:22px;letter-spacing:-.03em">See the savings on your own components, then decide on scale.</h2>
+        <ol class="steps-mini">
+          <li><span class="n">01.</span><div><b>Savings model review</b><span>A customer-specific cost model from your actual mix &amp; pricing. ~30 min of procurement time.</span></div></li>
+          <li><span class="n">02.</span><div><b>Technical briefing</b><span>A 30-min walkthrough of the process, ISO 9001:2015 QMS docs, cleanroom standard &amp; pilot terms.</span></div></li>
+          <li><span class="n">03.</span><div><b>Free sample pilot</b><span>Submit 50–100 used components at no charge — all include Class 1000 packing &amp; a certificate.</span></div></li>
+          <li><span class="n">04.</span><div><b>MSA &amp; pilot agreement</b><span>Short-form MSA covering the full pilot (50–500 units), SLA terms &amp; pricing. No lock-in beyond it.</span></div></li>
+        </ol>
+        <div class="direct">
+          <a href="mailto:hello.nuvion@gmail.com">hello.nuvion@gmail.com</a>
+          <a href="tel:+60164479085">+60 16 447 9085</a>
+          <a href="tel:+60142335142">+60 14 233 5142</a>
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <h3>Book a savings review</h3>
+        <p class="cc-sub">Tell us what you run through your line. We'll come back with a component-specific savings model.</p>
+        <!-- To make this form send: replace the action URL with your Formspree (or similar) endpoint. See the publishing guide. -->
+        <form id="leadForm" action="https://formspree.io/f/your-form-id" method="POST">
+          <div class="field-row">
+            <div class="field"><label for="name">name</label><input id="name" name="name" type="text" required placeholder="Your name" /></div>
+            <div class="field"><label for="company">company</label><input id="company" name="company" type="text" required placeholder="Fab / manufacturer" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="email">work email</label><input id="email" name="email" type="email" required placeholder="you@company.com" /></div>
+            <div class="field"><label for="phone">phone (optional)</label><input id="phone" name="phone" type="tel" placeholder="+60…" /></div>
+          </div>
+          <div class="field">
+            <label for="interest">what do you need cleaned?</label>
+            <select id="interest" name="interest">
+              <option>Metal wafer rings</option>
+              <option>Plastic wafer rings</option>
+              <option>Cassettes / octagon boxes / carriers</option>
+              <option>A mix — let's review</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">approx. volume &amp; anything else (optional)</label>
+            <textarea id="message" name="message" placeholder="e.g. ~1,000 200mm cassettes/month, current OEM supplier, target turnaround…"></textarea>
+          </div>
+          <button type="submit" class="btn">Send &amp; book my review</button>
+          <p class="form-note">Private &amp; confidential. We only use these details to prepare your savings review.</p>
+          <div class="form-status" id="formStatus"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#top" class="logo">
+          <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" stroke="#127A50" stroke-width="1.5" opacity=".35"/>
+            <circle cx="20" cy="20" r="12.5" stroke="#127A50" stroke-width="1.5"/>
+            <path d="M20 7.5 A12.5 12.5 0 0 1 32.5 20" stroke="#35D08A" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="20" cy="20" r="3.5" fill="#127A50"/>
+          </svg>
+          <span class="logo-word">Nu<b>vion</b></span>
+        </a>
+        <p>Semiconductor refurbishing &amp; sustainability. Cleaning and re-qualifying precision carriers to OEM spec, returned in Class 1000 cleanroom packing.</p>
+        <div class="locations">
+          <span>kuching, sarawak</span>
+          <span>malaysia</span>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>explore</h5>
+        <a href="#services">services</a>
+        <a href="#process">bfr process</a>
+        <a href="#savings">cost savings</a>
+        <a href="#track-record">track record</a>
+      </div>
+      <div class="foot-col">
+        <h5>sustainability</h5>
+        <a href="#sustainability">circular economy</a>
+        <a href="#carbon-impact">co₂e impact</a>
+        <a href="#carbon-model">carbon model</a>
+        <a href="#sla">service guarantee</a>
+      </div>
+      <div class="foot-col">
+        <h5>contact</h5>
+        <a href="mailto:hello.nuvion@gmail.com">hello.nuvion@gmail.com</a>
+        <a href="tel:+60164479085">+60 16 447 9085</a>
+        <a href="tel:+60142335142">+60 14 233 5142</a>
+        <a href="https://www.nuvion.com.my" target="_blank" rel="noopener">www.nuvion.com.my</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> nuvion sdn. bhd. — all rights reserved</span>
+      <span>iso 9001:2015 quality management system</span>
+      <a href="#top">back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // nav
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 20);
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  // mobile menu
+  const mm = document.getElementById('mobileMenu');
+  document.getElementById('navToggle').addEventListener('click', () => mm.classList.add('open'));
+  document.getElementById('mmClose').addEventListener('click', () => mm.classList.remove('open'));
+  mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mm.classList.remove('open')));
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.1, rootMargin:'0px 0px -50px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // savings calculator
+  const scenarios = [
+    {pct:'35', from:'$20,000', to:'~$7,000',  vol:'400 units',   oem:'$50',  rat:'55%', rej:'18%'},
+    {pct:'47', from:'$90,000', to:'~$42,000', vol:'1,000 units', oem:'$90',  rat:'68%', rej:'12%'},
+    {pct:'52', from:'$400,000',to:'~$206,000',vol:'2,500 units', oem:'$160', rat:'72%', rej:'8%'}
+  ];
+  const $ = id => document.getElementById(id);
+  const tabs = document.querySelectorAll('.calc-tab');
+  function setScenario(i){
+    const s = scenarios[i];
+    $('calcPct').innerHTML = s.pct + '<span>%</span>';
+    $('calcFrom').textContent = s.from;
+    $('calcTo').textContent = s.to;
+    $('calcVol').textContent = s.vol;
+    $('calcOem').textContent = s.oem;
+    $('calcRat').textContent = s.rat;
+    $('calcRej').textContent = s.rej;
+    tabs.forEach((t,j)=>t.classList.toggle('active', j===i));
+  }
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>setScenario(i)));
+
+  // form: fetch submit when endpoint set; mailto fallback otherwise
+  const form = document.getElementById('leadForm');
+  const status = document.getElementById('formStatus');
+  form.addEventListener('submit', async (e) => {
+    const action = form.getAttribute('action') || '';
+    const notConfigured = action.includes('your-form-id') || action.trim() === '';
+    if (notConfigured){
+      e.preventDefault();
+      const d = new FormData(form);
+      const body = `Name: ${d.get('name')||''}%0D%0ACompany: ${d.get('company')||''}%0D%0AEmail: ${d.get('email')||''}%0D%0APhone: ${d.get('phone')||''}%0D%0ANeed: ${d.get('interest')||''}%0D%0A%0D%0A${(d.get('message')||'').toString().replace(/\n/g,'%0D%0A')}`;
+      window.location.href = `mailto:hello.nuvion@gmail.com?subject=Savings review request — ${encodeURIComponent(d.get('company')||'New enquiry')}&body=${body}`;
+      status.className = 'form-status ok';
+      status.textContent = 'Opening your email app… if nothing happens, email hello.nuvion@gmail.com directly.';
+      return;
+    }
+    e.preventDefault();
+    try{
+      const res = await fetch(action, {method:'POST', body:new FormData(form), headers:{'Accept':'application/json'}});
+      if(res.ok){
+        form.reset();
+        status.className = 'form-status ok';
+        status.textContent = 'Thanks — your request is in. We\'ll reply within one business day.';
+      } else { throw new Error('bad response'); }
+    }catch(err){
+      status.className = 'form-status err';
+      status.textContent = 'Something went wrong sending the form. Please email hello.nuvion@gmail.com instead.';
+    }
+  });
+</script>
+</body>
+</html>
